@@ -1,9 +1,13 @@
-import type { NewsListQuery } from "@/types/news";
+import type { FileListQuery } from "@/types/files";
 
-export const newsKeys = {
-  all: ["news"] as const,
-  lists: () => [...newsKeys.all, "list"] as const,
-  list: (query: NewsListQuery) => [...newsKeys.lists(), query] as const,
-  details: () => [...newsKeys.all, "detail"] as const,
-  detail: (id: string) => [...newsKeys.details(), id] as const,
+export const fileKeys = {
+  all: ["files"] as const,
+
+  lists: () => [...fileKeys.all, "list"] as const,
+
+  list: (query: FileListQuery) => [...fileKeys.lists(), query] as const,
+
+  details: () => [...fileKeys.all, "detail"] as const,
+
+  detail: (id: string) => [...fileKeys.details(), id] as const,
 };

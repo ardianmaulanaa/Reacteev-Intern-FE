@@ -1,9 +1,9 @@
 export const ENDPOINTS = {
-  NEWS: {
-    LIST: "/news",
-    CREATE: "/news",
-    DETAIL: (id: string) => `/news/${encodeURIComponent(id)}`,
-    UPDATE: (id: string) => `/news/${encodeURIComponent(id)}`,
-    DELETE: (id: string) => `/news/${encodeURIComponent(id)}`,
+  FILES: {
+    LIST: "/files",
+    CREATE: "/files",
+    DETAIL: (id: string | number) => `/files/${encodeURIComponent(id)}`,
+    UPDATE: (id: string | number) => `/files/${encodeURIComponent(id)}`,
+    DELETE: (id: string | number) => `/files/${encodeURIComponent(id)}`,
   },
 } as const;

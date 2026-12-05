@@ -1,7 +1,13 @@
 export const ROUTES = {
   home: "/",
-  news: "/berita",
-  newsNew: "/berita/baru",
-  newsDetail: (id: string) => `/berita/${encodeURIComponent(id)}`,
-  newsEdit: (id: string) => `/berita/${encodeURIComponent(id)}/edit`,
+  login: "/login",
+  register: "/register",
+
+  files: "/files",
+
+  filesNew: "/files/upload",
+
+  filesDetail: (id: string | number) => `/files/${encodeURIComponent(id)}`,
+
+  filesEdit: (id: string | number) => `/files/${encodeURIComponent(id)}/edit`,
 } as const;

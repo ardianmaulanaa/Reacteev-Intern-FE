@@ -1,0 +1,15 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - link "Latihan Magang" [ref=e4] [cursor=pointer]:
+      - /url: /
+  - main [ref=e5]:
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - generic [ref=e8]:
+          - heading "File Management PPDB" [level=1] [ref=e9]
+          - paragraph [ref=e10]: Kelola file dan dokumen PPDB.
+        - link "Upload File" [ref=e11] [cursor=pointer]:
+          - /url: /files/upload
+      - paragraph [ref=e12]: Memuat data file...
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e18] [cursor=pointer]

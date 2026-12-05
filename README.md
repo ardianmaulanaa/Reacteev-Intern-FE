@@ -47,11 +47,11 @@ src/
 
 | Method | Endpoint | Sukses | Error |
 |---|---|---|---|
-| GET | `/news?page&limit(≤50)&q&status&category` | 200 `BaseResponse<News[]>` | 400 |
-| GET | `/news/:id` | 200 `BaseResponse<News>` | 400 (id bukan UUID), 404 |
-| POST | `/news` | 201 `BaseResponse<News>` | 400 JSON rusak, 413, 415 (wajib `application/json`), 422 |
-| PUT | `/news/:id` (replace penuh) | 200 `BaseResponse<News>` | 400, 404, 413, 415, 422 |
-| DELETE | `/news/:id` | 204 | 400, 404 |
+| GET | `/files?page&limit(≤50)&q&status&category` | 200 `BaseResponse<Files[]>` | 400 |
+| GET | `/files/:id` | 200 `BaseResponse<Files>` | 400 (id bukan UUID), 404 |
+| POST | `/files` | 201 `BaseResponse<Files>` | 400 JSON rusak, 413, 415 (wajib `application/json`), 422 |
+| PUT | `/files/:id` (replace penuh) | 200 `BaseResponse<Files>` | 400, 404, 413, 415, 422 |
+| DELETE | `/files/:id` | 204 | 400, 404 |
 | OPTIONS | `*` | 204 + header CORS | – |
 
 Semua respons berbody memakai `BaseResponse<T>` (`src/types/base-response.ts`):
@@ -72,7 +72,7 @@ type BaseResponse<T> = {
   `{ page: 1, limit: 1, pages: 1, total: 1, totalItems: 1 }`.
 - Asumsi: `total` dan `totalItems` sama-sama jumlah seluruh item (belum ada penjelasan perbedaannya).
 - `DELETE` berhasil mengembalikan 204 tanpa body (tidak dibungkus `BaseResponse`).
-Model `News`: `id` (UUID), `title`, `content`, `category`, `status`, `author`, `imageUrl?`, `createdAt`, `updatedAt`.
+Model `Files`: `id` (UUID), `title`, `content`, `category`, `status`, `author`, `imageUrl?`, `createdAt`, `updatedAt`.
 
 Batasan yang diketahui: `PUT` tanpa ETag/versi → pembaruan bersamaan bisa saling menimpa (lost update);
 data mock disimpan in-memory dan kembali ke seed saat mock server dihidupkan ulang.
@@ -80,7 +80,7 @@ data mock disimpan in-memory dan kembali ke seed saat mock server dihidupkan ula
 ## Keputusan desain
 
 - **axios** (`lib/axios.ts`) mengikuti pola tutoria.id/admin: satu instance `api`, fungsi service per endpoint,
-  satu file hook per fitur di `hooks/api/` (mis. `use-news.ts`). Error axios **tidak dibungkus ulang** menjadi
+  satu file hook per fitur di `hooks/api/` (mis. `use-files.ts`). Error axios **tidak dibungkus ulang** menjadi
   `new Error(message)` seperti di referensi, karena UI butuh status HTTP (404 → `notFound()` / toast); baca lewat `lib/errors.ts`.
   `withCredentials` tidak dipakai (mock tanpa cookie/auth).
 - **Zod** memvalidasi form, query param, env, dan **respons API** (drift kontrak terdeteksi di klien).
@@ -115,6 +115,6 @@ bun run test        # vitest (environment node)
 bun run build
 ```
 
-Tes mencakup schema Zod, `lib/errors.ts`, `news.service.ts` (adapter axios diganti di tes), parser search params, dan **tes kontrak**
+Tes mencakup schema Zod, `lib/errors.ts`, `files.service.ts` (adapter axios diganti di tes), parser search params, dan **tes kontrak**
 yang memastikan respons mock server lolos schema yang dipakai klien. Interaksi UI (hydration, form, dialog)
 tidak punya tes otomatis; diverifikasi manual lewat browser (lihat dokumen plan, Bagian 12).

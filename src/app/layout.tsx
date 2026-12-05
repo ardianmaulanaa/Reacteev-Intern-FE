@@ -12,8 +12,8 @@ import "./globals.css";
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: { default: "Latihan Magang", template: "%s · Latihan Magang" },
-  description: "Starter Next.js dengan contoh CRUD Berita",
+  title: { default: "PPDB Telkom", template: "%s · PPDB Telkom" },
+  description: "Portal pendaftaran peserta didik baru",
 };
 
 export default function RootLayout({
@@ -24,14 +24,18 @@ export default function RootLayout({
       <body>
         <QueryProvider>
           <header className="border-b">
-            <div className="mx-auto flex h-14 max-w-5xl items-center px-4">
+            <div className="mx-auto flex h-14 max-w-6xl items-center px-4">
               <Link href={ROUTES.home} className="flex items-center gap-2 font-semibold">
                 <Image src={logo} alt="" width={24} height={24} priority />
-                Latihan Magang
+                PPDB Telkom
               </Link>
+              <nav aria-label="Navigasi utama" className="ml-auto flex items-center gap-5 text-sm font-medium">
+                <Link href={ROUTES.login}>Masuk</Link>
+                <Link href={ROUTES.register} className="rounded-lg bg-red-600 px-4 py-2 text-white">Daftar</Link>
+              </nav>
             </div>
           </header>
-          <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
+          <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
           <Toaster richColors />
         </QueryProvider>
       </body>
